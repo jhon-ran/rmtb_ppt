@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12c2b3">
+<title>Built in Paradise — Feedback Session Guide | Riviera Maya Tech Builders</title>
+<meta name="description" content="Guide for presenters and participants of the Built in Paradise feedback sessions. / Guía para presentadores y participantes de las sesiones Built in Paradise.">
+<meta property="og:title" content="Built in Paradise — Feedback Session Guide">
+<meta property="og:description" content="A focused, builder-to-builder exchange / Un intercambio enfocado entre builders">
+<script>
+/* Set language before first paint: ?lang=es|en > saved choice > browser language */
+(function(){
+  var l=null;
+  try{var m=location.search.match(/[?&]lang=(en|es)/);if(m)l=m[1];}catch(e){}
+  if(!l){try{l=localStorage.getItem('rmtb-lang');}catch(e){}}
+  if(l!=='en'&&l!=='es'){l=(navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en';}
+  document.documentElement.lang=l;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f172a; --muted:#334155; --soft:#475569;
+  --sea:#12c2b3; --sea-2:#38bdf8; --cta:#0b7f76; --cta-hover:#096b63; --cta-ink:#0a7d74;
+  --sand:#fff6e5; --sand-ink:#5b4a2a; --sand-border:rgba(255,207,134,.30);
+  --card:rgba(255,255,255,.82);
+  --shadow:0 20px 60px rgba(2,6,23,.12); --shadow-sm:0 8px 24px rgba(2,6,23,.08);
+  --radius:22px; --nav-h:62px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 480px at 85% -5%, rgba(56,189,248,.22), transparent 60%),
+    radial-gradient(800px 460px at 0% 0%, rgba(18,194,179,.20), transparent 60%),
+    linear-gradient(180deg,#f3fbfb 0%,#fff 38%,var(--sand) 100%);
+  background-attachment:fixed;
+}
+/* bilingual switch */
+html[lang="en"] .es{display:none!important}
+html[lang="es"] .en{display:none!important}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,23,42,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:12px}
+.brand{font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;font-size:15px;min-width:0}
+.brand span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--sea),var(--sea-2))}
+.right{display:flex;align-items:center;gap:6px}
+.links{display:flex;gap:2px}
+.links a{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px}
+.links a:hover{background:rgba(18,194,179,.12);color:var(--cta-ink)}
+@media(max-width:760px){.links{display:none}}
+.lang{display:inline-flex;border-radius:999px;border:1px solid rgba(15,23,42,.13);background:rgba(255,255,255,.7);padding:3px;flex:none}
+.lang button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer;min-height:34px}
+html[lang="en"] .lang button[data-set="en"],
+html[lang="es"] .lang button[data-set="es"]{background:var(--cta);color:#fff}
+.lang button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--sea-2);outline-offset:2px}
+
+header.hero{padding:56px 0 30px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cta-ink);background:rgba(18,194,179,.14);padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:18px 0 14px}
+.grad{background:linear-gradient(90deg,var(--sea),var(--sea-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:640px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;border:1px solid rgba(15,23,42,.13);background:rgba(255,255,255,.65)}
+.chip.no{color:var(--soft)}
+.cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;background:var(--cta);color:#fff;box-shadow:var(--shadow-sm);transition:.15s}
+.btn:hover{background:var(--cta-hover);transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.65);color:var(--ink);border:1px solid rgba(15,23,42,.13);box-shadow:none}
+.btn.ghost:hover{background:#fff}
+
+section{padding:30px 0}
+h2{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid rgba(15,23,42,.08);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:22px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+ul{padding-left:20px;margin:8px 0}
+li{margin:3px 0}
+li::marker{color:var(--sea)}
+.card h3{margin:0 0 6px;font-size:19px;font-weight:800}
+
+.bar{display:flex;border-radius:999px;overflow:hidden;height:14px;margin:6px 0 22px;box-shadow:inset 0 0 0 1px rgba(15,23,42,.08)}
+.bar i{display:block}
+.bar i:nth-child(1){flex:5;background:#7ee7de}.bar i:nth-child(2){flex:10;background:var(--sea)}
+.bar i:nth-child(3){flex:6;background:var(--sea-2)}.bar i:nth-child(4){flex:22;background:var(--cta)}
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:start}
+.num{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--sea),var(--sea-2))}
+.step p{margin:0;color:var(--muted)}
+.time{font-size:13px;font-weight:700;color:var(--cta-ink);background:rgba(18,194,179,.14);padding:5px 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:600px){.step{grid-template-columns:48px 1fr;gap:12px}.num{width:48px;height:48px}.time{grid-column:2;justify-self:start}}
+
+.lens .emoji{font-size:26px}
+.lens h3{margin:8px 0 4px}
+.lens p{margin:0;color:var(--muted);font-size:15px}
+.lens.opt{border-style:dashed}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sand-ink);background:var(--sand);border:1px solid var(--sand-border);padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.do h3{color:var(--cta-ink)}.dont h3{color:#9a3412}.dont li::marker{color:#f97316}
+blockquote{margin:0;padding:16px 20px;border-radius:18px;background:var(--card);border:1px solid rgba(15,23,42,.08);border-left:5px solid var(--sea);box-shadow:var(--shadow-sm);font-weight:500}
+blockquote small{display:block;margin-top:4px;color:var(--soft);font-weight:600;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.callout{margin-top:14px;padding:12px 16px;border-radius:16px;background:var(--sand);border:1px solid var(--sand-border);color:var(--sand-ink);font-weight:600;font-size:15px}
+.closing{margin:26px 0 10px;text-align:center;padding:42px 22px;border-radius:28px;color:#fff;background:linear-gradient(135deg,var(--cta) 0%,var(--sea) 55%,var(--sea-2) 100%);box-shadow:var(--shadow)}
+.closing h2{color:#fff;font-size:clamp(26px,5vw,38px)}
+.closing p{margin:8px auto;max-width:560px;font-size:18px}
+.pillrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pillrow span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px}
+footer{padding:24px 0 44px;text-align:center;font-size:14px;color:var(--soft)}
+footer a{color:var(--cta-ink);font-weight:700;text-decoration:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media print{nav,.cta{display:none}body{background:#fff}.card,.closing{box-shadow:none}.es{display:none!important}html[lang="es"] .es{display:revert!important}html[lang="es"] .en{display:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="https://rivieramaya.tech"><span class="dot"></span><span class="t">Riviera Maya Tech Builders</span></a>
+    <div class="right">
+      <div class="links">
+        <a href="#flow"><span class="en">How it works</span><span class="es">Cómo funciona</span></a>
+        <a href="#lenses"><span class="en">Lenses</span><span class="es">Lentes</span></a>
+        <a href="#rules"><span class="en">Rules</span><span class="es">Reglas</span></a>
+        <a href="#presenters"><span class="en">Presenters</span><span class="es">Presentadores</span></a>
+      </div>
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set="en" aria-label="English">EN</button>
+        <button type="button" data-set="es" aria-label="Español">ES</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">🌴 Built in Paradise</span>
+  <h1>
+    <span class="en">Feedback Session <span class="grad">Guide</span></span>
+    <span class="es">Guía de la sesión de <span class="grad">feedback</span></span>
+  </h1>
+  <p class="lead">
+    <span class="en">A focused, builder-to-builder exchange to help presenters get clear, actionable feedback on real projects being built in Riviera Maya.</span>
+    <span class="es">Un intercambio enfocado entre builders para que quienes presentan reciban feedback claro y accionable sobre proyectos reales que se están construyendo en la Riviera Maya.</span>
+  </p>
+  <div class="chips">
+    <span class="chip no"><span class="en">Not a pitch</span><span class="es">No es un pitch</span></span>
+    <span class="chip no"><span class="en">Not a debate</span><span class="es">No es un debate</span></span>
+    <span class="chip"><span class="en">Builder to builder</span><span class="es">De builder a builder</span></span>
+  </div>
+  <div class="cta">
+    <a class="btn" href="#flow"><span class="en">See how it works</span><span class="es">Ver cómo funciona</span></a>
+    <a class="btn ghost" href="#presenters"><span class="en">I'm presenting</span><span class="es">Voy a presentar</span></a>
+  </div>
+</header>
+
+<section>
+  <h2><span class="en">Session goal</span><span class="es">Objetivo de la sesión</span></h2>
+  <p class="sub"><span class="en">Four things we are here to do together.</span><span class="es">Cuatro cosas que venimos a hacer juntos.</span></p>
+  <div class="grid g2">
+    <div class="card">🚀 <span class="en"><strong>Help presenters improve</strong> their product</span><span class="es"><strong>Ayudar a quienes presentan a mejorar</strong> su producto</span></div>
+    <div class="card">🔍 <span class="en"><strong>Surface blind spots</strong> and opportunities</span><span class="es"><strong>Descubrir puntos ciegos</strong> y oportunidades</span></div>
+    <div class="card">🧠 <span class="en"><strong>Share real, experience-based</strong> insights</span><span class="es"><strong>Compartir ideas reales</strong>, basadas en experiencia</span></div>
+    <div class="card">🛠️ <span class="en"><strong>Learn by analyzing</strong> real projects together</span><span class="es"><strong>Aprender analizando</strong> proyectos reales en conjunto</span></div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2><span class="en">How the session works</span><span class="es">Cómo funciona la sesión</span></h2>
+  <p class="sub"><span class="en">Each project follows the same four steps — about 40–47 minutes in total.</span><span class="es">Cada proyecto sigue los mismos cuatro pasos — unos 40–47 minutos en total.</span></p>
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="steps">
+    <div class="card step">
+      <div class="num">1</div>
+      <div>
+        <h3><span class="en">Context</span><span class="es">Contexto</span></h3>
+        <p><span class="en">The presenter shares:</span><span class="es">Quien presenta comparte:</span></p>
+        <ul>
+          <li><span class="en">What they are building and who it's for</span><span class="es">Qué está construyendo y para quién</span></li>
+          <li><span class="en">Current stage</span><span class="es">Etapa actual</span></li>
+          <li><span class="en">What problem it solves</span><span class="es">Qué problema resuelve</span></li>
+          <li><span class="en"><strong>What they want feedback on</strong> (1–2 areas)</span><span class="es"><strong>Sobre qué quiere feedback</strong> (1–2 áreas)</span></li>
+        </ul>
+      </div>
+      <span class="time">5 min</span>
+    </div>
+    <div class="card step">
+      <div class="num">2</div>
+      <div>
+        <h3><span class="en">Demo / Walkthrough</span><span class="es">Demo / Recorrido</span></h3>
+        <ul>
+          <li><span class="en">Show the product or concept</span><span class="es">Mostrar el producto o concepto</span></li>
+          <li><span class="en">Keep it clear and focused</span><span class="es">Mantenerlo claro y enfocado</span></li>
+        </ul>
+      </div>
+      <span class="time">10 min</span>
+    </div>
+    <div class="card step">
+      <div class="num">3</div>
+      <div>
+        <h3><span class="en">Clarifying Questions</span><span class="es">Preguntas de aclaración</span></h3>
+        <ul>
+          <li><span class="en">Only questions — no feedback yet</span><span class="es">Solo preguntas — todavía sin feedback</span></li>
+          <li><span class="en">Goal: understand before judging</span><span class="es">Objetivo: entender antes de opinar</span></li>
+        </ul>
+      </div>
+      <span class="time">5–7 min</span>
+    </div>
+    <div class="card step">
+      <div class="num">4</div>
+      <div>
+        <h3><span class="en">Structured Feedback</span><span class="es">Feedback estructurado</span></h3>
+        <p><span class="en">Feedback is shared through focused lenses. Each person:</span><span class="es">El feedback se da con lentes específicos. Cada persona:</span></p>
+        <ul>
+          <li><span class="en">Shares <strong>1 insight</strong> using <strong>1 lens</strong></span><span class="es">Comparte <strong>1 idea</strong> usando <strong>1 lente</strong></span></li>
+          <li><span class="en">Keeps it short (≤ 30–45 seconds)</span><span class="es">Lo mantiene corto (≤ 30–45 segundos)</span></li>
+        </ul>
+      </div>
+      <span class="time">20–25 min</span>
+    </div>
+  </div>
+</section>
+
+<section id="lenses">
+  <h2><span class="en">Feedback lenses</span><span class="es">Lentes de feedback</span></h2>
+  <p class="sub"><span class="en">Pick one perspective when you give feedback.</span><span class="es">Elige una perspectiva al dar feedback.</span></p>
+  <div class="grid g3">
+    <div class="card lens"><div class="emoji">🧩</div><h3><span class="en">Problem / Value</span><span class="es">Problema / Valor</span></h3><p><span class="en">Is the problem real and clear?</span><span class="es">¿El problema es real y claro?</span></p></div>
+    <div class="card lens"><div class="emoji">👤</div><h3><span class="en">User / ICP</span><span class="es">Usuario / Cliente ideal</span></h3><p><span class="en">Is the target user well defined?</span><span class="es">¿Está bien definido el usuario objetivo?</span></p></div>
+    <div class="card lens"><div class="emoji">📣</div><h3><span class="en">Distribution</span><span class="es">Distribución</span></h3><p><span class="en">How will this get users?</span><span class="es">¿Cómo va a conseguir usuarios?</span></p></div>
+    <div class="card lens"><div class="emoji">💰</div><h3><span class="en">Monetization</span><span class="es">Monetización</span></h3><p><span class="en">Does the business model make sense?</span><span class="es">¿Tiene sentido el modelo de negocio?</span></p></div>
+    <div class="card lens"><div class="emoji">🧱</div><h3><span class="en">Product / UX</span><span class="es">Producto / UX</span></h3><p><span class="en">Is the experience intuitive?</span><span class="es">¿La experiencia es intuitiva?</span></p></div>
+    <div class="card lens opt"><div class="emoji">⚙️</div><h3><span class="en">Tech <span class="tag">Optional</span></span><span class="es">Tecnología <span class="tag">Opcional</span></span></h3><p><span class="en">Only when it helps the current product: stack, security, speed, costs, etc.</span><span class="es">Solo si ayuda al producto actual: stack, seguridad, velocidad, costos, etc.</span></p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">Helpful feedback sounds like this</span><span class="es">Así suena un buen feedback</span></h2>
+  <p class="sub"><span class="en">Name the lens, then say something specific.</span><span class="es">Nombra el lente y luego di algo específico.</span></p>
+  <div class="grid">
+    <blockquote><span class="en">“From a distribution lens, this might be hard without an existing audience.”</span><span class="es">“Desde el lente de distribución, esto puede ser difícil sin una audiencia existente.”</span><small><span class="en">Distribution</span><span class="es">Distribución</span></small></blockquote>
+    <blockquote><span class="en">“From a user lens, I'm not sure who this is really for yet.”</span><span class="es">“Desde el lente de usuario, todavía no tengo claro para quién es realmente.”</span><small><span class="en">User / ICP</span><span class="es">Usuario / Cliente ideal</span></small></blockquote>
+    <blockquote><span class="en">“From a monetization lens, I would test pricing earlier.”</span><span class="es">“Desde el lente de monetización, probaría los precios más pronto.”</span><small><span class="en">Monetization</span><span class="es">Monetización</span></small></blockquote>
+  </div>
+</section>
+
+<section id="rules">
+  <h2><span class="en">Feedback rules</span><span class="es">Reglas del feedback</span></h2>
+  <p class="sub"><span class="en">To keep the session high-quality.</span><span class="es">Para mantener la sesión de alta calidad.</span></p>
+  <div class="grid g2">
+    <div class="card do">
+      <h3>✅ <span class="en">Do</span><span class="es">Sí</span></h3>
+      <ul>
+        <li><span class="en">Be specific</span><span class="es">Sé específico</span></li>
+        <li><span class="en">Speak from experience</span><span class="es">Habla desde tu experiencia</span></li>
+        <li><span class="en">Keep it short</span><span class="es">Sé breve</span></li>
+        <li><span class="en">Focus on helping</span><span class="es">Enfócate en ayudar</span></li>
+      </ul>
+    </div>
+    <div class="card dont">
+      <h3>❌ <span class="en">Don't</span><span class="es">No</span></h3>
+      <ul>
+        <li><span class="en">Give generic advice</span><span class="es">Des consejos genéricos</span></li>
+        <li><span class="en">Talk too long</span><span class="es">Hables demasiado</span></li>
+        <li><span class="en">Interrupt others</span><span class="es">Interrumpas a otros</span></li>
+        <li><span class="en">Turn it into a debate</span><span class="es">Lo conviertas en debate</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="presenters">
+  <h2><span class="en">For presenters</span><span class="es">Para quienes presentan</span></h2>
+  <p class="sub"><span class="en">To get the most value from your slot.</span><span class="es">Para sacarle el máximo provecho a tu turno.</span></p>
+  <div class="card">
+    <ul>
+      <li><span class="en">Be clear about what you need help with</span><span class="es">Sé claro sobre en qué necesitas ayuda</span></li>
+      <li><span class="en">Stay open to feedback</span><span class="es">Mantente abierto al feedback</span></li>
+      <li><span class="en">Take notes — not everything needs to be discussed live</span><span class="es">Toma notas — no todo se tiene que discutir en vivo</span></li>
+    </ul>
+    <div class="callout">
+      <span class="en">At the end, share: 👉 what resonated most · 👉 what you'll act on next</span>
+      <span class="es">Al final, comparte: 👉 lo que más resonó · 👉 qué vas a hacer a continuación</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="en">What makes this valuable</span><span class="es">Qué la hace valiosa</span></h2>
+  <div class="grid g3">
+    <div class="card">🤝 <span class="en">People share <strong>real experience</strong></span><span class="es">La gente comparte <strong>experiencia real</strong></span></div>
+    <div class="card">💬 <span class="en">Feedback is <strong>honest but constructive</strong></span><span class="es">El feedback es <strong>honesto pero constructivo</strong></span></div>
+    <div class="card">⏱️ <span class="en">Everyone <strong>respects time and focus</strong></span><span class="es">Todos <strong>respetan el tiempo y el foco</strong></span></div>
+  </div>
+</section>
+
+<div class="closing">
+  <h2><span class="en">This is a builder-first space.</span><span class="es">Este es un espacio para builders.</span></h2>
+  <p><span class="en">Come ready to think, contribute, and build.</span><span class="es">Ven listo para pensar, aportar y construir.</span></p>
+  <div class="pillrow">
+    <span><span class="en">Help each other build better</span><span class="es">Ayudarnos a construir mejor</span></span>
+    <span><span class="en">Learn faster together</span><span class="es">Aprender más rápido juntos</span></span>
+    <span><span class="en">Strengthen the local tech ecosystem</span><span class="es">Fortalecer el ecosistema tech local</span></span>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <a href="../"><span class="en">← Community presentation</span><span class="es">← Presentación de la comunidad</span></a>
+  &nbsp;·&nbsp;
+  <a href="https://rivieramaya.tech">rivieramaya.tech</a>
+  &nbsp;·&nbsp; Built in Paradise 🌴
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){
+    root.lang=l;
+    try{localStorage.setItem('rmtb-lang',l);}catch(e){}
+    try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click',function(){set(b.getAttribute('data-set'));});
+  });
+})();
+</script>
+</body>
+</html>
